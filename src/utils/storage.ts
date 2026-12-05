@@ -219,7 +219,7 @@ export function formatRecapForChat(teams: Team[], history: PlayedTurn[], boardLe
     lines.push(`✅ Nailed (${passed.length}):`);
     passed.forEach((h) => {
       const answer = h.card.answer ? ` — ${h.card.answer}` : '';
-      lines.push(`• [${h.card.subjectPreview}] ${h.card.target} (${h.card.cefr})${answer}`);
+      lines.push(`• [${h.card.subjectPreview}] ${h.card.target}${answer}`);
       if (h.card.example) lines.push(`  Ex: ${h.card.example}`);
     });
     lines.push('');
@@ -229,7 +229,7 @@ export function formatRecapForChat(teams: Team[], history: PlayedTurn[], boardLe
     lines.push(`🔁 To Review (${missed.length}):`);
     missed.forEach((h) => {
       const answer = h.card.answer ? ` — ${h.card.answer}` : '';
-      lines.push(`• [${h.card.subjectPreview}] ${h.card.target} (${h.card.cefr})${answer}`);
+      lines.push(`• [${h.card.subjectPreview}] ${h.card.target}${answer}`);
       if (h.card.example) lines.push(`  Ex: ${h.card.example}`);
     });
   }

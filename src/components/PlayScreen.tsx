@@ -28,7 +28,7 @@ import {
   TurnOffer,
   TurnOutcome,
 } from '../types/game';
-import { CATEGORY_META, CEFR_META } from '../utils/helpers';
+import { CATEGORY_META } from '../utils/helpers';
 import { AdventureBoard } from './AdventureBoard';
 
 interface PlayScreenProps {
@@ -181,7 +181,6 @@ export const PlayScreen: React.FC<PlayScreenProps> = ({
     phase === 'turn-result';
 
   const catMeta = currentCard ? CATEGORY_META[currentCard.category] : null;
-  const cefrInfo = currentCard ? CEFR_META[currentCard.cefr] : null;
   const timerRunningOrPaused = phase === 'challenge-active' || phase === 'challenge-paused';
   const timeIsUp = timerRunningOrPaused && timeLeft === 0;
 
@@ -359,20 +358,10 @@ export const PlayScreen: React.FC<PlayScreenProps> = ({
                       </div>
                     </div>
 
-                    <div className="preview-card-footer" style={{ paddingTop: '0.1rem' }}>
-                      {card && (
-                        <span
-                          className="pill"
-                          style={{
-                            background: CEFR_META[card.cefr].bg,
-                            color: CEFR_META[card.cefr].text,
-                            fontSize: '0.88rem',
-                            padding: '0.22rem 0.65rem',
-                          }}
-                        >
-                          {card.cefr}
-                        </span>
-                      )}
+                    <div
+                      className="preview-card-footer"
+                      style={{ paddingTop: '0.1rem', justifyContent: 'flex-end' }}
+                    >
                       <span className="preview-open-cta" style={{ color: meta.accent }}>
                         Open Card →
                       </span>
@@ -404,8 +393,7 @@ export const PlayScreen: React.FC<PlayScreenProps> = ({
                 phase === 'challenge-active' ||
                 phase === 'challenge-paused') &&
                 currentCard &&
-                catMeta &&
-                cefrInfo && (
+                catMeta && (
                   <>
                     <div className="card-timer-bar" style={{ background: catMeta.headerBg }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>
@@ -577,16 +565,6 @@ export const PlayScreen: React.FC<PlayScreenProps> = ({
                           >
                             {currentCard.subjectPreview}
                           </span>
-                          <span
-                            className="pill"
-                            style={{
-                              background: cefrInfo.bg,
-                              color: cefrInfo.text,
-                              fontSize: '0.9rem',
-                            }}
-                          >
-                            {currentCard.cefr}
-                          </span>
                         </div>
 
                         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
@@ -740,15 +718,6 @@ export const PlayScreen: React.FC<PlayScreenProps> = ({
                         </span>
                         <span className="pill" style={{ background: '#e0f2fe', color: '#0369a1' }}>
                           {lastTurn.card.subjectPreview}
-                        </span>
-                        <span
-                          className="pill"
-                          style={{
-                            background: CEFR_META[lastTurn.card.cefr].bg,
-                            color: CEFR_META[lastTurn.card.cefr].text,
-                          }}
-                        >
-                          {lastTurn.card.cefr}
                         </span>
                       </div>
                       {lastTurn.card.answer && (

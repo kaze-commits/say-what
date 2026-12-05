@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Check, Copy, Home, RotateCcw, Trophy, RefreshCw } from 'lucide-react';
 import { Card, PlayedTurn, Team } from '../types/game';
-import { CATEGORY_META, CEFR_META } from '../utils/helpers';
+import { CATEGORY_META } from '../utils/helpers';
 import { formatRecapForChat } from '../utils/storage';
 
 interface RecapScreenProps {
@@ -198,7 +198,6 @@ export const RecapScreen: React.FC<RecapScreenProps> = ({
           <div className="recap-list">
             {visibleHistory.map((item) => {
               const catMeta = CATEGORY_META[item.card.category];
-              const cefrMeta = CEFR_META[item.card.cefr];
               const isSuccess = item.outcome === 'passed';
 
               return (
@@ -218,12 +217,6 @@ export const RecapScreen: React.FC<RecapScreenProps> = ({
                         style={{ background: catMeta.badgeBg, color: catMeta.badgeText }}
                       >
                         {catMeta.emoji} {catMeta.label}
-                      </span>
-                      <span
-                        className="pill"
-                        style={{ background: cefrMeta.bg, color: cefrMeta.text }}
-                      >
-                        {item.card.cefr}
                       </span>
                     </div>
 
